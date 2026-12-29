@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,7 +7,7 @@
     <meta name="theme-color" content="#04142b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>مؤسسة زاد رحيل الشرعية</title>
+    <title>مؤسسة زاد الرحيل الشرعية</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,12 +35,12 @@
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
     <header class="bg-primary-900 border-b-2 border-gold-500 sticky top-0 z-40 shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="مؤسسة زاد رحيل الشرعية">
+            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="مؤسسة زاد الرحيل الشرعية">
                 <div class="w-12 h-12 rounded-2xl bg-primary-700 border border-gold-400/60 flex items-center justify-center text-gold-300 shadow-md shrink-0">
                     <i class="fa-solid fa-book-open text-xl"></i>
                 </div>
                 <div>
-                    <h1 id="brand-title" class="font-bold text-lg text-gold-100 leading-tight">مؤسسة زاد رحيل الشرعية</h1>
+                    <h1 id="brand-title" class="font-bold text-lg text-gold-100 leading-tight">مؤسسة زاد الرحيل الشرعية</h1>
                     <p id="brand-subtitle" class="text-xs text-gold-300/80 hidden sm:block">منصة الأسئلة والأجوبة للدورات التعليمية</p>
                 </div>
             </div>
@@ -49,7 +50,6 @@
                     <i class="fa-solid fa-cloud text-gold-400"></i> جاري المزامنة...
                 </span>
 
-                <!-- Student Notifications -->
                 <div id="notif-container" class="relative">
                     <button onclick="toggleNotifications()" class="relative p-2.5 rounded-xl bg-primary-700 hover:bg-primary-600 text-gold-300 border border-gold-500/30 transition-colors" title="الإشعارات">
                         <i class="fa-regular fa-bell text-lg"></i>
@@ -64,7 +64,6 @@
                     </div>
                 </div>
 
-                <!-- Admin Controls -->
                 <div id="admin-header-controls" class="hidden items-center gap-2 flex-wrap">
                     <button id="install-app-btn" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-white transition-all">
                         <i class="fa-solid fa-download ml-1"></i> تثبيت التطبيق
@@ -89,13 +88,9 @@
         </div>
     </header>
 
-    <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
 
-    <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- STUDENT PORTAL -->
         <div id="student-view" class="fade-in">
             <div id="courses-grid-view">
                 <div class="mb-8 text-center sm:text-right flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -134,10 +129,135 @@
             </div>
         </div>
 
-        <!-- ADMIN PORTAL LOCK SCREEN -->
         <div id="admin-lock-view" class="hidden max-w-md mx-auto my-12 bg-white rounded-3xl p-8 border border-slate-200 shadow-lg fade-in">
             <div class="text-center mb-6">
                 <div class="w-14 h-14 rounded-2xl bg-primary-900 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-primary-900">بوابة المعلم الخاصة</h2>
+                <p class="text-sm text-slate-500 mt-1">أدخل رمز الدخول للوصول إلى لوحة التحكم.</p>
+            </div>
+            <form onsubmit="verifyAdminPortalLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">رمز الدخول</label>
+                    <input type="password" id="portal-password-input" required placeholder="••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+                <button type="submit" class="w-full bg-primary-900 hover:bg-primary-700 text-gold-100 font-bold py-3 rounded-xl shadow-md transition-all">دخول لوحة المعلم</button>
+                <button type="button" onclick="logoutAdminPortal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition-all">العودة لبوابة الطلاب</button>
+            </form>
+        </div>
+
+        <div id="admin-view" class="hidden fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">لوحة إدارة المعلم</h2>
+                    <p class="text-slate-600 text-sm mt-1">المزامنة السحابية التلقائية مفعّلة لجميع الأجهزة (هاتفك وهواتف الطلاب).</p>
+                </div>
+                <button onclick="openAddCourseModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> إضافة دورة جديدة
+                </button>
+            </div>
+
+            <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto pb-1">
+                <button id="tab-pending" onclick="switchAdminTab('pending')" class="px-5 py-2.5 rounded-t-xl font-bold text-sm border-b-2 border-primary-600 text-primary-700 bg-primary-50/50 whitespace-nowrap">
+                    بانتظار الإجابة <span id="tab-pending-count" class="mr-1 px-2 py-0.5 text-xs bg-amber-500 text-white rounded-full">0</span>
+                </button>
+                <button id="tab-answered" onclick="switchAdminTab('answered')" class="px-5 py-2.5 rounded-t-xl font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+                    الأسئلة المنشورة
+                </button>
+                <button id="tab-courses" onclick="switchAdminTab('courses')" class="px-5 py-2.5 rounded-t-xl font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+                    إدارة الدورات
+                </button>
+            </div>
+
+            <div id="admin-questions-list" class="space-y-4"></div>
+        </div>
+    </main>
+
+    <div id="ask-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-extrabold text-slate-900">طرح سؤال جديد</h3>
+                <button onclick="closeAskModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitStudentQuestion(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الدورة</label>
+                    <select id="ask-course-select" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5"></select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الاسم (اختياري)</label>
+                    <input type="text" id="ask-student-name" placeholder="مثال: أحمد" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">نص السؤال</label>
+                    <textarea id="ask-question-text" required rows="4" placeholder="اكتب سؤالك هنا..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 resize-none"></textarea>
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl">إرسال السؤال</button>
+                    <button type="button" onclick="closeAskModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-course-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="course-modal-title" class="text-xl font-extrabold text-slate-900">إضافة دورة جديدة</h3>
+                <button onclick="closeAddCourseModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitNewCourse(event)" class="space-y-4">
+                <input type="hidden" id="edit-course-id">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">اسم الدورة</label>
+                    <input type="text" id="new-course-name" required placeholder="مثال: دورة السيرة النبوية" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">وصف قصير</label>
+                    <input type="text" id="new-course-desc" required placeholder="وصف مختصر للدورة" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button id="course-modal-submit" type="submit" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl">إضافة</button>
+                    <button type="button" onclick="closeAddCourseModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="social-insert-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold text-slate-900">إدراج مواقع التواصل الاجتماعي</h3>
+                <button onclick="closeSocialInsertModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs leading-loose text-slate-700 space-y-2" dir="rtl">
+                <div><strong>واتساب:</strong> <span dir="ltr" class="text-primary-700 break-all">https://whatsapp.com/channel/0029VaQiDvRDDmFX04Swn23I</span></div>
+                <div><strong>تيليجرام:</strong> <span dir="ltr" class="text-primary-700 break-all">https://t.me/zadalrahilalshareia</span></div>
+                <div><strong>يوتيوب:</strong> <span dir="ltr" class="text-primary-700 break-all">https://youtube.com/channel/UCV_KsEnvibqSG0krPm0aMtA?si=_quM7OyCdADzv-Mf</span></div>
+            </div>
+            <div class="pt-4 flex gap-3">
+                <button onclick="confirmInsertSocialLinks()" class="flex-1 bg-primary-900 hover:bg-primary-700 text-gold-100 font-bold py-2.5 rounded-xl text-sm">إدراج في الرد</button>
+                <button onclick="closeSocialInsertModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cloud-config-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-extrabold text-slate-900">إعداد قناة المزامنة السحابية</h3>
+                <button onclick="closeCloudConfigModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+                المنصة متصلة تلقائياً بقاعدة بيانات Firebase الخاصة بمشروعك (zadalrahel-17bdb). يمكنك تخصيص معرف القناة أو تعديل إعدادات Firebase عند الحاجة.
+            </p>
+            <label class="block text-xs font-bold text-slate-700 mb-1">معرف القناة المشتركة (للمعلم والطلاب)</label>
+            <input type="text" id="cloud-channel-input" dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono mb-3">
+            <label class="block text-xs font-bold text-slate-700 mb-1">إعداد Firebase (JSON)</label>
+            <textarea id="cloud-config-input" rows="4" dir="ltr" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono"></textarea>
+            <div class="pt-4 flex gap-3">
+     ify-center text-2xl mx-auto mb-3">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
                 <h2 class="text-2xl font-extrabold text-primary-900">بوابة المعلم الخاصة</h2>
