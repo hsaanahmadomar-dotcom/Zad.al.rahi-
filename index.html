@@ -32,9 +32,10 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <!-- Top Header -->
     <header class="bg-primary-900 border-b-2 border-gold-500 sticky top-0 z-40 shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="مؤسسة زاد الرحيل الشرعية">
+            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="انقر 3 مرات لفتح بوابة المعلم">
                 <div class="w-12 h-12 rounded-2xl bg-primary-700 border border-gold-400/60 flex items-center justify-center text-gold-300 shadow-md shrink-0">
                     <i class="fa-solid fa-book-open text-xl"></i>
                 </div>
@@ -49,6 +50,7 @@
                     <i class="fa-solid fa-cloud text-gold-400"></i> جاري المزامنة...
                 </span>
 
+                <!-- Student Notifications -->
                 <div id="notif-container" class="relative">
                     <button onclick="toggleNotifications()" class="relative p-2.5 rounded-xl bg-primary-700 hover:bg-primary-600 text-gold-300 border border-gold-500/30 transition-colors" title="الإشعارات">
                         <i class="fa-regular fa-bell text-lg"></i>
@@ -63,6 +65,7 @@
                     </div>
                 </div>
 
+                <!-- Admin Controls -->
                 <div id="admin-header-controls" class="hidden items-center gap-2 flex-wrap">
                     <button id="install-app-btn" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-white transition-all">
                         <i class="fa-solid fa-download ml-1"></i> تثبيت التطبيق
@@ -87,9 +90,12 @@
         </div>
     </header>
 
+    <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
 
+    <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Student View -->
         <div id="student-view" class="fade-in">
             <div id="courses-grid-view">
                 <div class="mb-8 text-center sm:text-right flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -128,6 +134,7 @@
             </div>
         </div>
 
+        <!-- Admin Lock Screen -->
         <div id="admin-lock-view" class="hidden max-w-md mx-auto my-12 bg-white rounded-3xl p-8 border border-slate-200 shadow-lg fade-in">
             <div class="text-center mb-6">
                 <div class="w-14 h-14 rounded-2xl bg-primary-900 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3">
@@ -146,6 +153,7 @@
             </form>
         </div>
 
+        <!-- Admin Dashboard -->
         <div id="admin-view" class="hidden fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
@@ -173,6 +181,7 @@
         </div>
     </main>
 
+    <!-- Ask Question Modal -->
     <div id="ask-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -200,6 +209,7 @@
         </div>
     </div>
 
+    <!-- Add / Edit Course Modal -->
     <div id="add-course-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -224,6 +234,37 @@
         </div>
     </div>
 
+    <!-- Edit Answered Question Modal (Custom non-blocking alternative to prompt) -->
+    <div id="edit-qa-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-extrabold text-slate-900">تعديل السؤال والإجابة</h3>
+                <button onclick="closeEditQaModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitEditQaModal(event)" class="space-y-4">
+                <input type="hidden" id="edit-qa-id">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">نص السؤال</label>
+                    <input type="text" id="edit-qa-text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-sm font-bold text-slate-700">نص الإجابة</label>
+                        <button type="button" onclick="openSocialInsertModal('edit-qa-answer')" class="text-xs font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-1 rounded-lg">
+                            <i class="fa-solid fa-share-nodes ml-1"></i> إدراج
+                        </button>
+                    </div>
+                    <textarea id="edit-qa-answer" required rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm"></textarea>
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="submit" class="flex-1 bg-primary-900 hover:bg-primary-700 text-gold-100 font-bold py-3 rounded-xl">حفظ التعديلات</button>
+                    <button type="button" onclick="closeEditQaModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Social Links Insert Modal -->
     <div id="social-insert-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-4">
@@ -242,6 +283,7 @@
         </div>
     </div>
 
+    <!-- Cloud Config Modal -->
     <div id="cloud-config-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-4">
@@ -262,9 +304,13 @@
         </div>
     </div>
 
+    <!-- Footer -->
     <footer class="bg-primary-900 border-t-2 border-gold-500 py-5 text-center text-sm text-gold-100/80 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 flex items-center justify-center">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
             <p>مؤسسة زاد الرحيل الشرعية &copy; 2026 - جميع الحقوق محفوظة</p>
+            <button type="button" onclick="openAdminLockModal()" class="text-xs text-gold-300/80 hover:text-gold-200 underline underline-offset-4">
+                بوابة المعلم (أو 3 نقرات على الشعار)
+            </button>
         </div>
     </footer>
 
@@ -300,6 +346,96 @@
         };
 
         const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zad_al_rahil_sync_v1') : null;
+
+        function buildSeedState() {
+            const now = Date.now();
+            return {
+                courses: [
+                    {
+                        id: 'c' + (now - 300000),
+                        name: 'العقيدة الطحاوية',
+                        desc: 'شرح مسائل العقيدة وأصول أهل السنة والجماعة مع مناقشة الأسئلة.',
+                        icon: 'fa-mosque',
+                        color: 'bg-primary-900 text-gold-400 border border-gold-500/40',
+                        createdAtTs: now - 300000,
+                        updatedAt: now - 300000
+                    },
+                    {
+                        id: 'c' + (now - 200000),
+                        name: 'الفقه الميسر',
+                        desc: 'أحكام الطهارة والصلاة والعبادات بأسلوب واضح ومؤصّل.',
+                        icon: 'fa-scale-balanced',
+                        color: 'bg-primary-700 text-gold-300 border border-gold-400/40',
+                        createdAtTs: now - 200000,
+                        updatedAt: now - 200000
+                    },
+                    {
+                        id: 'c' + (now - 100000),
+                        name: 'السيرة النبوية',
+                        desc: 'دروس وعبر من حياة النبي ﷺ ومواقف الصحابة الكرام.',
+                        icon: 'fa-book-quran',
+                        color: 'bg-primary-900 text-gold-400 border border-gold-500/40',
+                        createdAtTs: now - 100000,
+                        updatedAt: now - 100000
+                    }
+                ],
+                questions: [
+                    {
+                        id: 'q' + (now - 180000),
+                        courseId: 'c' + (now - 300000),
+                        studentName: 'عبد الرحمن',
+                        text: 'ما ضابط الجمع بين الأدلة في مسائل العقيدة عند أهل السنة؟',
+                        answer: 'الضابط هو ردّ المتشابه إلى المحكم، وتقديم النصوص القطعية، والالتزام بفهم السلف الصالح دون تكلف ولا تعطيل.\n\nواتساب: https://whatsapp.com/channel/0029VaQiDvRDDmFX04Swn23I',
+                        status: 'answered',
+                        createdAt: 'منذ ساعتين',
+                        createdAtTs: now - 180000,
+                        answeredAt: 'منذ ساعة',
+                        answeredAtTs: now - 120000,
+                        updatedAt: now - 120000
+                    },
+                    {
+                        id: 'q' + (now - 90000),
+                        courseId: 'c' + (now - 200000),
+                        studentName: 'سارة',
+                        text: 'هل يجوز قضاء الفوائت المتكررة في أوقات النهي؟',
+                        answer: 'الراجح عند جمهور أهل العلم جواز قضاء الفوائت في أي وقت، والأحوط لمن أمكنه أن يقضيها في غير أوقات النهي خروجاً من الخلاف.',
+                        status: 'answered',
+                        createdAt: 'منذ ساعة',
+                        createdAtTs: now - 90000,
+                        answeredAt: 'منذ 30 دقيقة',
+                        answeredAtTs: now - 60000,
+                        updatedAt: now - 60000
+                    },
+                    {
+                        id: 'q' + (now - 15000),
+                        courseId: 'c' + (now - 100000),
+                        studentName: 'يوسف',
+                        text: 'ما أبرز الفوائد التربوية من صلح الحديبية لطلبة العلم؟',
+                        answer: '',
+                        status: 'pending',
+                        createdAt: 'الآن',
+                        createdAtTs: now - 15000,
+                        answeredAt: null,
+                        updatedAt: now - 15000
+                    }
+                ],
+                notifications: [
+                    {
+                        id: 'n' + (now - 120000),
+                        courseId: 'c' + (now - 300000),
+                        text: 'تمت الإجابة على سؤال: ما ضابط الجمع بين الأدلة في مسائل العقيدة عند أهل السنة؟',
+                        time: 'منذ ساعة',
+                        createdAtTs: now - 120000,
+                        read: false
+                    }
+                ],
+                deletedCourseIds: [],
+                deletedQuestionIds: [],
+                deletedNotificationIds: [],
+                teacherAvatar: '',
+                updatedAt: now
+            };
+        }
 
         function getFallbackAvatarDataUrl() {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#04142b"/><circle cx="48" cy="36" r="16" fill="#edd17c"/><path d="M20 84c2-18 14-28 28-28s26 10 28 28" fill="#cfa135"/></svg>`;
@@ -688,7 +824,12 @@
 
         async function initCloudAndState() {
             const localSaved = normalizeState(readLocalState());
-            if (localSaved) state = localSaved;
+            if (localSaved && (localSaved.courses.length || localSaved.questions.length || localSaved.deletedCourseIds.length)) {
+                state = localSaved;
+            } else {
+                state = buildSeedState();
+                writeLocalState(state);
+            }
 
             currentCourseId = null;
             document.getElementById('courses-grid-view')?.classList.remove('hidden');
@@ -704,7 +845,7 @@
 
             const rawConfig = getFirebaseConfigRaw();
             if (!rawConfig) {
-                setSyncStatus('محفوظ محلياً فقط', false);
+                setSyncStatus('معاينة محلية', false);
                 return;
             }
 
@@ -723,16 +864,19 @@
 
                 const snap = await getDoc(cloudDocRef);
                 if (snap.exists()) {
-                    state = mergeStates(state, snap.data());
-                    writeLocalState(state);
-                    renderAllViews();
-                } else {
-                    await setDoc(cloudDocRef, state);
+                    const cloudData = normalizeState(snap.data());
+                    if (cloudData && (cloudData.courses.length || cloudData.questions.length || cloudData.deletedCourseIds.length)) {
+                        state = mergeStates(state, cloudData);
+                        writeLocalState(state);
+                        renderAllViews();
+                    }
                 }
 
                 unsubscribeSnapshot = onSnapshot(cloudDocRef, (docSnap) => {
                     if (docSnap.exists()) {
-                        state = mergeStates(state, docSnap.data());
+                        const cloudData = normalizeState(docSnap.data());
+                        if (!cloudData) return;
+                        state = mergeStates(state, cloudData);
                         writeLocalState(state);
                         if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) goHome();
                         renderAllViews();
@@ -742,16 +886,16 @@
 
                 setSyncStatus('متصل بـ Firebase', true);
             } catch (err) {
-                console.error('Firebase SDK init fallback:', err);
+                console.warn('Firebase SDK fallback to REST/local:', err);
                 cloudEnabled = false;
                 const restData = await pullStateRest();
-                if (restData) {
+                if (restData && (restData.courses.length || restData.questions.length)) {
                     state = mergeStates(state, restData);
                     writeLocalState(state);
                     renderAllViews();
                     setSyncStatus('متصل بـ Firebase (REST)', true);
                 } else {
-                    setSyncStatus('تحقق من قواعد Firestore', false);
+                    setSyncStatus('معاينة محلية نشطة', false);
                 }
             }
         }
@@ -779,8 +923,8 @@
                 setSyncStatus('متصل بـ Firebase (REST)', true);
                 showToast('تمت المزامنة مع جميع الأجهزة', 'success');
             } else {
-                setSyncStatus('تعذر الاتصال السحابي', false);
-                showToast('تأكد من تفعيل Firestore في وضع الاختبار', 'error');
+                setSyncStatus('معاينة محلية نشطة', false);
+                showToast('تمت المزامنة المحلية (تحقق من قواعد Firestore للسحابة)', 'info');
             }
         };
 
@@ -1116,21 +1260,31 @@
             showToast('تم حذف السؤال ومزامنة الحذف.', 'info');
         };
 
-        window.editAnsweredQuestion = async (qId) => {
+        window.editAnsweredQuestion = (qId) => {
             const q = state.questions.find(item => item.id === qId);
             if (!q) return;
-            const newText = prompt('تعديل نص السؤال:', q.text);
-            if (newText === null) return;
-            const newAnswer = prompt('تعديل نص الإجابة:', q.answer || '');
-            if (newAnswer === null) return;
-            const trimmedText = newText.trim();
-            const trimmedAnswer = newAnswer.trim();
+            document.getElementById('edit-qa-id').value = q.id;
+            document.getElementById('edit-qa-text').value = q.text || '';
+            document.getElementById('edit-qa-answer').value = q.answer || '';
+            document.getElementById('edit-qa-modal').classList.remove('hidden');
+        };
+
+        window.closeEditQaModal = () => document.getElementById('edit-qa-modal').classList.add('hidden');
+
+        window.submitEditQaModal = async (e) => {
+            e.preventDefault();
+            const qId = document.getElementById('edit-qa-id').value.trim();
+            const trimmedText = document.getElementById('edit-qa-text').value.trim();
+            const trimmedAnswer = document.getElementById('edit-qa-answer').value.trim();
             if (!trimmedText || !trimmedAnswer) return showToast('لا يمكن ترك السؤال أو الإجابة فارغة', 'error');
+            const q = state.questions.find(item => item.id === qId);
+            if (!q) return;
             const now = Date.now();
             q.text = trimmedText;
             q.answer = trimmedAnswer;
             q.answeredAt = 'معدّل';
             q.updatedAt = now;
+            closeEditQaModal();
             await persistState();
             showToast('تم تعديل السؤال والإجابة ومزامنتهما.', 'success');
         };
