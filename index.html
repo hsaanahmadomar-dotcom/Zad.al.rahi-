@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -257,132 +256,18 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">إعداد Firebase (JSON)</label>
             <textarea id="cloud-config-input" rows="4" dir="ltr" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono"></textarea>
             <div class="pt-4 flex gap-3">
-     ify-center text-2xl mx-auto mb-3">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h2 class="text-2xl font-extrabold text-primary-900">بوابة المعلم الخاصة</h2>
-                <p class="text-sm text-slate-500 mt-1">أدخل رمز الدخول للوصول إلى لوحة التحكم.</p>
-            </div>
-            <form onsubmit="verifyAdminPortalLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1.5">رمز الدخول</label>
-                    <input type="password" id="portal-password-input" required placeholder="••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-primary-500">
-                </div>
-                <button type="submit" class="w-full bg-primary-900 hover:bg-primary-700 text-gold-100 font-bold py-3 rounded-xl shadow-md transition-all">دخول لوحة المعلم</button>
-                <button type="button" onclick="logoutAdminPortal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition-all">العودة لبوابة الطلاب</button>
-            </form>
-        </div>
-
-        <!-- ADMIN PORTAL DASHBOARD -->
-        <div id="admin-view" class="hidden fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">لوحة إدارة المعلم</h2>
-                    <p class="text-slate-600 text-sm mt-1">المزامنة السحابية التلقائية مفعّلة لجميع الأجهزة (هاتفك وهواتف الطلاب).</p>
-                </div>
-                <button onclick="openAddCourseModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm inline-flex items-center gap-2">
-                    <i class="fa-solid fa-plus"></i> إضافة دورة جديدة
-                </button>
-            </div>
-
-            <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto pb-1">
-                <button id="tab-pending" onclick="switchAdminTab('pending')" class="px-5 py-2.5 rounded-t-xl font-bold text-sm border-b-2 border-primary-600 text-primary-700 bg-primary-50/50 whitespace-nowrap">
-                    بانتظار الإجابة <span id="tab-pending-count" class="mr-1 px-2 py-0.5 text-xs bg-amber-500 text-white rounded-full">0</span>
-                </button>
-                <button id="tab-answered" onclick="switchAdminTab('answered')" class="px-5 py-2.5 rounded-t-xl font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-                    الأسئلة المنشورة
-                </button>
-                <button id="tab-courses" onclick="switchAdminTab('courses')" class="px-5 py-2.5 rounded-t-xl font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-                    إدارة الدورات
-                </button>
-            </div>
-
-            <div id="admin-questions-list" class="space-y-4"></div>
-        </div>
-    </main>
-
-    <!-- Ask Question Modal -->
-    <div id="ask-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
-            <div class="flex items-center justify-between mb-5">
-                <h3 class="text-xl font-extrabold text-slate-900">طرح سؤال جديد</h3>
-                <button onclick="closeAskModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="submitStudentQuestion(event)" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الدورة</label>
-                    <select id="ask-course-select" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5"></select>
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الاسم (اختياري)</label>
-                    <input type="text" id="ask-student-name" placeholder="مثال: أحمد" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1.5">نص السؤال</label>
-                    <textarea id="ask-question-text" required rows="4" placeholder="اكتب سؤالك هنا..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 resize-none"></textarea>
-                </div>
-                <div class="pt-2 flex gap-3">
-                    <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl">إرسال السؤال</button>
-                    <button type="button" onclick="closeAskModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Add Course Modal -->
-    <div id="add-course-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in">
-            <div class="flex items-center justify-between mb-5">
-                <h3 id="course-modal-title" class="text-xl font-extrabold text-slate-900">إضافة دورة جديدة</h3>
-                <button onclick="closeAddCourseModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="submitNewCourse(event)" class="space-y-4">
-                <input type="hidden" id="edit-course-id">
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1.5">اسم الدورة</label>
-                    <input type="text" id="new-course-name" required placeholder="مثال: دورة السيرة النبوية" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1.5">وصف قصير</label>
-                    <input type="text" id="new-course-desc" required placeholder="وصف مختصر للدورة" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-                </div>
-                <div class="pt-2 flex gap-3">
-                    <button id="course-modal-submit" type="submit" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl">إضافة</button>
-                    <button type="button" onclick="closeAddCourseModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Cloud Config Modal -->
-    <div id="cloud-config-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-xl font-extrabold text-slate-900">إعداد قناة المزامنة السحابية</h3>
-                <button onclick="closeCloudConfigModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <p class="text-xs text-slate-500 mb-3 leading-relaxed">
-                المنصة متصلة تلقائياً بقاعدة بيانات Firebase الخاصة بمشروعك (zadalrahel-17bdb). يمكنك تخصيص معرف القناة أو تعديل إعدادات Firebase عند الحاجة.
-            </p>
-            <label class="block text-xs font-bold text-slate-700 mb-1">معرف القناة المشتركة (للمعلم والطلاب)</label>
-            <input type="text" id="cloud-channel-input" dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono mb-3">
-            <label class="block text-xs font-bold text-slate-700 mb-1">إعداد Firebase (JSON)</label>
-            <textarea id="cloud-config-input" rows="4" dir="ltr" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono"></textarea>
-            <div class="pt-4 flex gap-3">
                 <button onclick="saveCloudConfig()" class="flex-1 bg-primary-900 hover:bg-primary-700 text-gold-100 font-bold py-3 rounded-xl">حفظ وربط السحابة</button>
                 <button onclick="closeCloudConfigModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">إغلاق</button>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="bg-primary-900 border-t-2 border-gold-500 py-5 text-center text-sm text-gold-100/80 mt-auto">
         <div class="max-w-6xl mx-auto px-4 flex items-center justify-center">
-            <p>زاد رحيل الشرعية &copy; 2026 - جميع الحقوق محفوظة</p>
+            <p>مؤسسة زاد الرحيل الشرعية &copy; 2026 - جميع الحقوق محفوظة</p>
         </div>
     </footer>
 
-    <!-- Cloud Sync + App Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -394,6 +279,15 @@
         const FIREBASE_STORAGE_KEY = 'zad_al_rahil_firebase_config';
         const LOCAL_STORAGE_KEY = 'zad_al_rahil_platform_state_v1';
         const SHARED_STATE_KEY = 'zad_al_rahil_shared_state_v1';
+        const AVATAR_STORAGE_KEY = 'zad_al_rahil_teacher_avatar_v1';
+        const DRIVE_FILE_ID = '1mXHdTf_WZSynI0mfpkCTikS4lq46B_aS';
+        const DRIVE_AVATAR_CANDIDATES = [
+            `https://lh3.googleusercontent.com/d/${DRIVE_FILE_ID}=w240`,
+            `https://drive.google.com/uc?export=view&id=${DRIVE_FILE_ID}`,
+            `https://drive.google.com/thumbnail?id=${DRIVE_FILE_ID}&sz=w240`,
+            './348639.jpg'
+        ];
+        const DEFAULT_AVATAR_SRC = DRIVE_AVATAR_CANDIDATES[0];
 
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyBEHBKeSFmQ9lzZcHCa3-PHQyb2l6v4YuY",
@@ -406,6 +300,35 @@
         };
 
         const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zad_al_rahil_sync_v1') : null;
+
+        function getFallbackAvatarDataUrl() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#04142b"/><circle cx="48" cy="36" r="16" fill="#edd17c"/><path d="M20 84c2-18 14-28 28-28s26 10 28 28" fill="#cfa135"/></svg>`;
+            return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        }
+
+        function getTeacherAvatarSrc() {
+            if (state && typeof state.teacherAvatar === 'string' && state.teacherAvatar.trim()) {
+                return state.teacherAvatar.trim();
+            }
+            try {
+                const saved = localStorage.getItem(AVATAR_STORAGE_KEY);
+                if (saved && saved.trim()) return saved.trim();
+            } catch (_) {}
+            return DEFAULT_AVATAR_SRC;
+        }
+
+        window.handleAvatarError = (imgEl) => {
+            if (!imgEl) return;
+            const currentAttempt = Number(imgEl.getAttribute('data-avatar-attempt') || '0');
+            const nextCandidates = DRIVE_AVATAR_CANDIDATES.filter((src) => src !== imgEl.getAttribute('src'));
+            if (currentAttempt < nextCandidates.length) {
+                imgEl.setAttribute('data-avatar-attempt', String(currentAttempt + 1));
+                imgEl.src = nextCandidates[currentAttempt];
+                return;
+            }
+            imgEl.onerror = null;
+            imgEl.src = getFallbackAvatarDataUrl();
+        };
 
         function getChannelId() {
             const urlChannel = new URLSearchParams(window.location.search).get('ch');
@@ -470,8 +393,8 @@
             }
             const svgIcon = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#04142b"/><circle cx="96" cy="96" r="64" fill="none" stroke="#cfa135" stroke-width="8"/><text x="96" y="114" font-size="64" text-anchor="middle" fill="#edd17c" font-family="sans-serif">ز</text></svg>`);
             const manifest = {
-                name: 'إدارة زاد رحيل',
-                short_name: 'إدارة زاد رحيل',
+                name: 'إدارة زاد الرحيل',
+                short_name: 'إدارة زاد الرحيل',
                 start_url: `./?mode=admin&ch=${encodeURIComponent(getChannelId())}`,
                 scope: './',
                 display: 'standalone',
@@ -488,7 +411,7 @@
         function registerServiceWorker() {
             if (!isAdminPortal || !('serviceWorker' in navigator)) return;
             const swCode = `
-                const CACHE_NAME = 'zad-al-rahil-admin-v5';
+                const CACHE_NAME = 'zad-al-rahil-admin-v6';
                 self.addEventListener('install', (e) => { self.skipWaiting(); });
                 self.addEventListener('activate', (e) => {
                     e.waitUntil(
@@ -540,6 +463,7 @@
             deletedCourseIds: [],
             deletedQuestionIds: [],
             deletedNotificationIds: [],
+            teacherAvatar: '',
             updatedAt: 0
         };
 
@@ -554,6 +478,54 @@
         let cloudEnabled = false;
         let cloudConfigObj = null;
         let unsubscribeSnapshot = null;
+        let socialTargetTextareaId = null;
+
+        const SOCIAL_LINKS_BLOCK = [
+            'واتساب: https://whatsapp.com/channel/0029VaQiDvRDDmFX04Swn23I',
+            'تيليجرام: https://t.me/zadalrahilalshareia',
+            'يوتيوب: https://youtube.com/channel/UCV_KsEnvibqSG0krPm0aMtA?si=_quM7OyCdADzv-Mf'
+        ].join('\n');
+
+        function getItemTimestamp(item) {
+            if (!item || typeof item !== 'object') return 0;
+            const explicit = Number(item.updatedAt || item.answeredAtTs || item.createdAtTs || 0);
+            if (explicit > 0) return explicit;
+            const match = String(item.id || '').match(/(\d{10,})/);
+            return match ? Number(match[1]) : 0;
+        }
+
+        function sortNewest(items) {
+            return [...(items || [])].sort((a, b) => getItemTimestamp(b) - getItemTimestamp(a));
+        }
+
+        window.openSocialInsertModal = (textareaId) => {
+            socialTargetTextareaId = textareaId;
+            document.getElementById('social-insert-modal')?.classList.remove('hidden');
+        };
+
+        window.closeSocialInsertModal = () => {
+            socialTargetTextareaId = null;
+            document.getElementById('social-insert-modal')?.classList.add('hidden');
+        };
+
+        window.confirmInsertSocialLinks = () => {
+            const ta = socialTargetTextareaId ? document.getElementById(socialTargetTextareaId) : null;
+            if (ta) {
+                const current = ta.value || '';
+                ta.value = current ? `${current}\n\n${SOCIAL_LINKS_BLOCK}` : SOCIAL_LINKS_BLOCK;
+                ta.focus();
+            }
+            closeSocialInsertModal();
+            showToast('تم إدراج روابط التواصل الاجتماعي', 'success');
+        };
+
+        function formatAnswerText(text) {
+            const escaped = escapeHTML(text || '');
+            return escaped.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+                const cleanUrl = url.replace(/&amp;/g, '&');
+                return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="text-primary-700 underline break-all">${url}</a>`;
+            });
+        }
 
         function normalizeState(raw) {
             if (!raw || typeof raw !== 'object') return null;
@@ -564,19 +536,19 @@
                 deletedCourseIds: Array.isArray(raw.deletedCourseIds) ? raw.deletedCourseIds.slice(-300) : [],
                 deletedQuestionIds: Array.isArray(raw.deletedQuestionIds) ? raw.deletedQuestionIds.slice(-500) : [],
                 deletedNotificationIds: Array.isArray(raw.deletedNotificationIds) ? raw.deletedNotificationIds.slice(-300) : [],
+                teacherAvatar: typeof raw.teacherAvatar === 'string' ? raw.teacherAvatar : '',
                 updatedAt: Number(raw.updatedAt || 0)
             };
         }
 
         function mergeStates(a, b) {
-            const left = normalizeState(a) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], updatedAt: 0 };
-            const right = normalizeState(b) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], updatedAt: 0 };
+            const left = normalizeState(a) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], teacherAvatar: '', updatedAt: 0 };
+            const right = normalizeState(b) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], teacherAvatar: '', updatedAt: 0 };
 
             const deletedCourses = new Set([...left.deletedCourseIds, ...right.deletedCourseIds]);
             const deletedQuestions = new Set([...left.deletedQuestionIds, ...right.deletedQuestionIds]);
             const deletedNotifs = new Set([...left.deletedNotificationIds, ...right.deletedNotificationIds]);
 
-            // If an item was updated after deletion, keep it; otherwise respect deletion
             const leftNewer = left.updatedAt >= right.updatedAt;
             const newer = leftNewer ? left : right;
             const older = leftNewer ? right : left;
@@ -594,7 +566,7 @@
                 if (deletedQuestions.has(q.id) && !(newer.questions.some(nq => nq.id === q.id) && newer.updatedAt > older.updatedAt)) return;
                 if (deletedCourses.has(q.courseId)) return;
                 const existing = questionMap.get(q.id);
-                if (!existing || (existing.status !== 'answered' && q.status === 'answered')) {
+                if (!existing || getItemTimestamp(q) >= getItemTimestamp(existing)) {
                     questionMap.set(q.id, q);
                 }
             });
@@ -614,6 +586,7 @@
                 deletedCourseIds: Array.from(deletedCourses).slice(-300),
                 deletedQuestionIds: Array.from(deletedQuestions).slice(-500),
                 deletedNotificationIds: Array.from(deletedNotifs).slice(-300),
+                teacherAvatar: newer.teacherAvatar || older.teacherAvatar || '',
                 updatedAt: Math.max(left.updatedAt, right.updatedAt, Date.now())
             };
         }
@@ -668,6 +641,7 @@
                         deletedCourseIds: toFirestoreValue(state.deletedCourseIds),
                         deletedQuestionIds: toFirestoreValue(state.deletedQuestionIds),
                         deletedNotificationIds: toFirestoreValue(state.deletedNotificationIds),
+                        teacherAvatar: toFirestoreValue(state.teacherAvatar || ''),
                         updatedAt: { integerValue: String(state.updatedAt || Date.now()) }
                     }
                 };
@@ -698,6 +672,7 @@
                     deletedCourseIds: fields.deletedCourseIds ? fromFirestoreValue(fields.deletedCourseIds) : [],
                     deletedQuestionIds: fields.deletedQuestionIds ? fromFirestoreValue(fields.deletedQuestionIds) : [],
                     deletedNotificationIds: fields.deletedNotificationIds ? fromFirestoreValue(fields.deletedNotificationIds) : [],
+                    teacherAvatar: fields.teacherAvatar ? fromFirestoreValue(fields.teacherAvatar) : '',
                     updatedAt: fields.updatedAt ? fromFirestoreValue(fields.updatedAt) : 0
                 });
             } catch (_) {
@@ -713,9 +688,7 @@
 
         async function initCloudAndState() {
             const localSaved = normalizeState(readLocalState());
-            if (localSaved) {
-                state = localSaved;
-            }
+            if (localSaved) state = localSaved;
 
             currentCourseId = null;
             document.getElementById('courses-grid-view')?.classList.remove('hidden');
@@ -761,9 +734,7 @@
                     if (docSnap.exists()) {
                         state = mergeStates(state, docSnap.data());
                         writeLocalState(state);
-                        if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) {
-                            goHome();
-                        }
+                        if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) goHome();
                         renderAllViews();
                         setSyncStatus('متصل بـ Firebase', true);
                     }
@@ -817,9 +788,7 @@
             broadcastChannel.onmessage = (event) => {
                 if (event.data && event.data.type === 'STATE_UPDATED' && event.data.payload) {
                     state = mergeStates(state, event.data.payload);
-                    if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) {
-                        goHome();
-                    }
+                    if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) goHome();
                     renderAllViews();
                 }
             };
@@ -830,9 +799,7 @@
                 const updated = readLocalState();
                 if (!updated) return;
                 state = mergeStates(state, updated);
-                if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) {
-                    goHome();
-                }
+                if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) goHome();
                 renderAllViews();
             }
         });
@@ -862,18 +829,13 @@
 
         function renderAllViews() {
             renderCoursesGrid();
-            if (currentCourseId) {
-                renderCourseQuestions();
-            }
+            if (currentCourseId) renderCourseQuestions();
             renderNotifications();
             updateBadges();
 
             if (isAdminPortal && isAdminAuthenticated && !isStudentPreviewMode) {
-                if (currentAdminTab === 'courses') {
-                    renderAdminCourses();
-                } else {
-                    renderAdminQuestions();
-                }
+                if (currentAdminTab === 'courses') renderAdminCourses();
+                else renderAdminQuestions();
             }
         }
 
@@ -888,7 +850,7 @@
             const previewBtn = document.getElementById('preview-toggle-btn');
 
             if (isAdminPortal && isAdminAuthenticated && isStudentPreviewMode) {
-                brandTitle.textContent = 'معاينة الطلاب - مؤسسة زاد رحيل الشرعية';
+                brandTitle.textContent = 'معاينة الطلاب - مؤسسة زاد الرحيل الشرعية';
                 brandSubtitle.textContent = 'أنت تتصفح بوابة الطلاب مع بقاء صلاحيات الإدارة';
                 if (previewBtn) previewBtn.innerHTML = '<i class="fa-solid fa-sliders ml-1"></i> العودة للتحكم';
                 notifContainer.classList.remove('hidden');
@@ -901,7 +863,7 @@
             }
 
             if (isAdminPortal) {
-                brandTitle.textContent = 'بوابة المعلم - مؤسسة زاد رحيل الشرعية';
+                brandTitle.textContent = 'بوابة المعلم - مؤسسة زاد الرحيل الشرعية';
                 brandSubtitle.textContent = 'لوحة التحكم المنفصلة لإدارة الدورات والأسئلة';
                 if (previewBtn) previewBtn.innerHTML = '<i class="fa-solid fa-users ml-1"></i> معاينة الطلاب';
                 notifContainer.classList.add('hidden');
@@ -918,7 +880,7 @@
                     adminControls.classList.remove('flex');
                 }
             } else {
-                brandTitle.textContent = 'مؤسسة زاد رحيل الشرعية';
+                brandTitle.textContent = 'مؤسسة زاد الرحيل الشرعية';
                 brandSubtitle.textContent = 'منصة الأسئلة والأجوبة للدورات التعليمية';
                 notifContainer.classList.remove('hidden');
                 adminLockView.classList.add('hidden');
@@ -938,11 +900,9 @@
                 }
                 return;
             }
-
             brandTapCount += 1;
             clearTimeout(brandTapTimer);
             brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 900);
-
             if (brandTapCount >= 3) {
                 brandTapCount = 0;
                 openAdminLockModal();
@@ -1026,11 +986,12 @@
 
         function renderCoursesGrid() {
             const grid = document.getElementById('courses-grid');
-            if (!state.courses.length) {
+            const sortedCourses = sortNewest(state.courses);
+            if (!sortedCourses.length) {
                 grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500">لا توجد دورات متاحة حالياً.</div>`;
                 return;
             }
-            grid.innerHTML = state.courses.map(c => {
+            grid.innerHTML = sortedCourses.map(c => {
                 const count = state.questions.filter(q => q.courseId === c.id && q.status === 'answered').length;
                 return `
                     <div onclick="openCourse('${c.id}')" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-gold-500 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group">
@@ -1051,26 +1012,30 @@
         window.renderCourseQuestions = () => {
             const list = document.getElementById('course-qa-list');
             const query = (document.getElementById('search-qa').value || '').trim().toLowerCase();
-            const filtered = state.questions.filter(q =>
+            const filtered = sortNewest(state.questions.filter(q =>
                 q.courseId === currentCourseId && q.status === 'answered' &&
                 (q.text.toLowerCase().includes(query) || (q.answer || '').toLowerCase().includes(query))
-            );
+            ));
             if (!filtered.length) {
                 list.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500">لا توجد أسئلة مطابقة حالياً.</div>`;
                 return;
             }
+            const avatarSrc = getTeacherAvatarSrc();
             list.innerHTML = filtered.map(q => `
                 <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
                     <div class="flex items-start gap-3 mb-3">
                         <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">س</div>
                         <div>
                             <h4 class="font-bold text-lg text-slate-900">${escapeHTML(q.text)}</h4>
-                            <div class="text-xs text-slate-400 mt-1">بواسطة: ${escapeHTML(q.studentName || 'طالب')} • ${q.createdAt || ''}</div>
+                            <div class="text-xs text-slate-400 mt-1">بواسطة: ${escapeHTML(q.studentName || 'طالب')} • ${q.answeredAt || q.createdAt || ''}</div>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 bg-primary-50/70 p-4 rounded-xl border border-primary-100">
-                        <div class="w-9 h-9 rounded-xl bg-primary-600 text-white flex items-center justify-center font-bold shrink-0">ج</div>
-                        <p class="text-slate-800 leading-relaxed whitespace-pre-line">${escapeHTML(q.answer)}</p>
+                        <div class="flex flex-col items-center gap-1 shrink-0 w-16 text-center">
+                            <img src="${escapeHTML(avatarSrc)}" data-avatar-attempt="0" alt="عمر الشافعي" onerror="handleAvatarError(this);" class="w-12 h-12 rounded-xl object-cover border-2 border-gold-400 shadow-sm">
+                            <span class="text-[11px] font-bold text-primary-900 leading-tight">عمر الشافعي</span>
+                        </div>
+                        <p class="text-slate-800 leading-relaxed whitespace-pre-line break-words flex-1">${formatAnswerText(q.answer)}</p>
                     </div>
                 </div>
             `).join('');
@@ -1094,17 +1059,14 @@
             const studentName = document.getElementById('ask-student-name').value.trim() || 'طالب';
             const text = document.getElementById('ask-question-text').value.trim();
             if (!text || !courseId) return;
-
+            const now = Date.now();
             state.questions.unshift({
-                id: 'q' + Date.now(), courseId, studentName, text, answer: '', status: 'pending', createdAt: 'الآن', answeredAt: null
+                id: 'q' + now, courseId, studentName, text, answer: '', status: 'pending', createdAt: 'الآن', createdAtTs: now, updatedAt: now, answeredAt: null
             });
             closeAskModal();
             const synced = await persistState();
-            if (synced) {
-                showToast('تم إرسال سؤالك ووصوله للمعلم بنجاح.', 'success');
-            } else {
-                showToast('تم حفظ السؤال محلياً وسيُزامَن عند توفر الشبكة.', 'info');
-            }
+            if (synced) showToast('تم إرسال سؤالك ووصوله للمعلم بنجاح.', 'success');
+            else showToast('تم حفظ السؤال محلياً وسيُزامَن عند توفر الشبكة.', 'info');
         };
 
         window.logoutAdminPortal = () => {
@@ -1164,20 +1126,23 @@
             const trimmedText = newText.trim();
             const trimmedAnswer = newAnswer.trim();
             if (!trimmedText || !trimmedAnswer) return showToast('لا يمكن ترك السؤال أو الإجابة فارغة', 'error');
+            const now = Date.now();
             q.text = trimmedText;
             q.answer = trimmedAnswer;
             q.answeredAt = 'معدّل';
+            q.updatedAt = now;
             await persistState();
             showToast('تم تعديل السؤال والإجابة ومزامنتهما.', 'success');
         };
 
         function renderAdminCourses() {
             const list = document.getElementById('admin-questions-list');
-            if (!state.courses.length) {
+            const sortedCourses = sortNewest(state.courses);
+            if (!sortedCourses.length) {
                 list.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500">لا توجد دورات حالياً.</div>`;
                 return;
             }
-            list.innerHTML = state.courses.map(c => `
+            list.innerHTML = sortedCourses.map(c => `
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h4 class="font-bold text-lg text-slate-900">${escapeHTML(c.name)}</h4>
@@ -1213,7 +1178,7 @@
 
         function renderAdminQuestions() {
             const list = document.getElementById('admin-questions-list');
-            const filtered = state.questions.filter(q => q.status === currentAdminTab);
+            const filtered = sortNewest(state.questions.filter(q => q.status === currentAdminTab));
             if (!filtered.length) {
                 list.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500">لا توجد أسئلة في هذا القسم.</div>`;
                 return;
@@ -1227,9 +1192,14 @@
                                 ${state.courses.map(c => `<option value="${c.id}" ${c.id === q.courseId ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('')}
                             </select>
                             <textarea id="admin-answer-${q.id}" rows="3" placeholder="اكتب الإجابة..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm"></textarea>
-                            <div class="flex justify-end gap-2">
-                                <button onclick="deleteQuestion('${q.id}')" class="px-4 py-2 text-sm font-bold text-rose-600 hover:bg-rose-50 rounded-xl">حذف</button>
-                                <button onclick="publishAnswer('${q.id}')" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-6 py-2 rounded-xl text-sm">نشر الإجابة</button>
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <button type="button" onclick="openSocialInsertModal('admin-answer-${q.id}')" class="px-4 py-2 text-sm font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-xl">
+                                    <i class="fa-solid fa-share-nodes ml-1"></i> إدراج
+                                </button>
+                                <div class="flex gap-2">
+                                    <button onclick="deleteQuestion('${q.id}')" class="px-4 py-2 text-sm font-bold text-rose-600 hover:bg-rose-50 rounded-xl">حذف</button>
+                                    <button onclick="publishAnswer('${q.id}')" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-6 py-2 rounded-xl text-sm">نشر الإجابة</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1247,7 +1217,7 @@
                                 </div>
                             </div>
                             <h4 class="font-bold text-slate-900 mb-2">${escapeHTML(q.text)}</h4>
-                            <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl">${escapeHTML(q.answer)}</p>
+                            <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl whitespace-pre-line">${formatAnswerText(q.answer)}</p>
                         </div>
                     `;
                 }).join('');
@@ -1260,15 +1230,19 @@
             if (!answer) return showToast('اكتب الإجابة أولاً', 'error');
             const q = state.questions.find(item => item.id === qId);
             if (!q) return;
+            const now = Date.now();
             q.answer = answer;
             q.courseId = courseId;
             q.status = 'answered';
             q.answeredAt = 'الآن';
+            q.answeredAtTs = now;
+            q.updatedAt = now;
             state.notifications.unshift({
-                id: 'n' + Date.now(),
+                id: 'n' + now,
                 courseId,
                 text: `تمت الإجابة على سؤال: ${q.text}`,
                 time: 'الآن',
+                createdAtTs: now,
                 read: false
             });
             await persistState();
@@ -1286,9 +1260,7 @@
         window.saveCloudConfig = async () => {
             const ch = (document.getElementById('cloud-channel-input').value || '').trim();
             const raw = (document.getElementById('cloud-config-input').value || '').trim();
-            if (ch && /^[a-zA-Z0-9_-]{4,64}$/.test(ch)) {
-                localStorage.setItem(CHANNEL_STORAGE_KEY, ch);
-            }
+            if (ch && /^[a-zA-Z0-9_-]{4,64}$/.test(ch)) localStorage.setItem(CHANNEL_STORAGE_KEY, ch);
             if (raw) {
                 try {
                     const parsed = JSON.parse(raw);
@@ -1310,11 +1282,13 @@
             const name = document.getElementById('new-course-name').value.trim();
             const desc = document.getElementById('new-course-desc').value.trim();
             if (!name) return;
+            const now = Date.now();
             if (editId) {
                 const target = state.courses.find(c => c.id === editId);
                 if (target) {
                     target.name = name;
                     target.desc = desc;
+                    target.updatedAt = now;
                 }
                 closeAddCourseModal();
                 currentAdminTab = 'courses';
@@ -1323,9 +1297,9 @@
                 showToast('تم تعديل الدورة وحفظها.', 'success');
                 return;
             }
-            const newId = 'c' + Date.now();
+            const newId = 'c' + now;
             state.deletedCourseIds = state.deletedCourseIds.filter(id => id !== newId);
-            state.courses.push({ id: newId, name, desc, icon: 'fa-book', color: 'bg-primary-900 text-gold-400 border border-gold-500/40' });
+            state.courses.push({ id: newId, name, desc, icon: 'fa-book', color: 'bg-primary-900 text-gold-400 border border-gold-500/40', createdAtTs: now, updatedAt: now });
             closeAddCourseModal();
             currentAdminTab = 'courses';
             switchAdminTab('courses');
@@ -1348,11 +1322,12 @@
 
         function renderNotifications() {
             const list = document.getElementById('notif-list');
-            if (!state.notifications.length) {
+            const sortedNotifs = sortNewest(state.notifications);
+            if (!sortedNotifs.length) {
                 list.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">لا توجد إشعارات حالياً</div>`;
                 return;
             }
-            list.innerHTML = state.notifications.map(n => `
+            list.innerHTML = sortedNotifs.map(n => `
                 <div onclick="openNotification('${n.id}', '${n.courseId}')" class="p-4 cursor-pointer hover:bg-slate-50 ${!n.read ? 'bg-primary-50/60' : ''}">
                     <p class="text-sm ${!n.read ? 'font-bold text-slate-900' : 'text-slate-600'}">${escapeHTML(n.text)}</p>
                     <span class="text-xs text-slate-400 mt-1 block">${n.time || ''}</span>
