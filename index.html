@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Cache-busting meta tags to encourage fresh network fetches -->
+    <!-- منع التخزين المؤقت القديم لضمان وصول التحديثات فوراً -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -36,7 +36,7 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-    <!-- Header -->
+    <!-- الشريط العلوي -->
     <header class="bg-primary-900 border-b-2 border-gold-500 sticky top-0 z-40 shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="مؤسسة زاد الرحيل الشرعية">
@@ -54,7 +54,12 @@
                     <i class="fa-solid fa-cloud text-gold-400"></i> جاري المزامنة...
                 </span>
 
-                <!-- Student Notifications -->
+                <!-- زر تحديث فوري لتجاوز الكاش القديم على الهواتف -->
+                <button onclick="forceAppUpdate()" class="p-2.5 rounded-xl bg-primary-700 hover:bg-primary-600 text-gold-300 border border-gold-500/30 transition-colors" title="تحديث فوري للنسخة">
+                    <i class="fa-solid fa-arrows-rotate text-sm"></i>
+                </button>
+
+                <!-- إشعارات الطلاب -->
                 <div id="notif-container" class="relative">
                     <button onclick="toggleNotifications()" class="relative p-2.5 rounded-xl bg-primary-700 hover:bg-primary-600 text-gold-300 border border-gold-500/30 transition-colors" title="الإشعارات">
                         <i class="fa-regular fa-bell text-lg"></i>
@@ -69,7 +74,7 @@
                     </div>
                 </div>
 
-                <!-- Admin Controls -->
+                <!-- أدوات لوحة المعلم -->
                 <div id="admin-header-controls" class="hidden items-center gap-2 flex-wrap">
                     <button id="install-app-btn" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-white transition-all">
                         <i class="fa-solid fa-download ml-1"></i> تثبيت التطبيق
@@ -94,12 +99,12 @@
         </div>
     </header>
 
-    <!-- Toast Container -->
+    <!-- حاوية التنبيهات -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
 
-    <!-- Main Content -->
+    <!-- المحتوى الرئيسي -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <!-- Student View -->
+        <!-- واجهة الطلاب -->
         <div id="student-view" class="fade-in">
             <div id="courses-grid-view">
                 <div class="mb-8 text-center sm:text-right flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -138,7 +143,7 @@
             </div>
         </div>
 
-        <!-- Admin Lock View -->
+        <!-- شاشة قفل بوابة المعلم -->
         <div id="admin-lock-view" class="hidden max-w-md mx-auto my-12 bg-white rounded-3xl p-8 border border-slate-200 shadow-lg fade-in">
             <div class="text-center mb-6">
                 <div class="w-14 h-14 rounded-2xl bg-primary-900 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3">
@@ -157,7 +162,7 @@
             </form>
         </div>
 
-        <!-- Admin Dashboard -->
+        <!-- لوحة إدارة المعلم -->
         <div id="admin-view" class="hidden fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
@@ -185,7 +190,7 @@
         </div>
     </main>
 
-    <!-- Ask Question Modal -->
+    <!-- نافذة طرح سؤال -->
     <div id="ask-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -213,7 +218,7 @@
         </div>
     </div>
 
-    <!-- Add/Edit Course Modal -->
+    <!-- نافذة إضافة/تعديل دورة -->
     <div id="add-course-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -238,7 +243,7 @@
         </div>
     </div>
 
-    <!-- Edit Q&A Modal -->
+    <!-- نافذة تعديل سؤال وإجابة -->
     <div id="edit-qa-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -268,7 +273,7 @@
         </div>
     </div>
 
-    <!-- Social Links Insert Modal -->
+    <!-- نافذة إدراج روابط التواصل الاجتماعي -->
     <div id="social-insert-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-4">
@@ -287,7 +292,7 @@
         </div>
     </div>
 
-    <!-- Cloud Config Modal -->
+    <!-- نافذة إعداد القناة السحابية -->
     <div id="cloud-config-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-4">
@@ -308,7 +313,7 @@
         </div>
     </div>
 
-    <!-- Clean Footer (Copyright only) -->
+    <!-- تذييل نظيف بدون روابط بوابة المعلم -->
     <footer class="bg-primary-900 border-t-2 border-gold-500 py-5 text-center text-sm text-gold-100/80 mt-auto">
         <div class="max-w-6xl mx-auto px-4 flex items-center justify-center">
             <p>مؤسسة زاد الرحيل الشرعية &copy; 2026 - جميع الحقوق محفوظة</p>
@@ -320,6 +325,7 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        const APP_VERSION = 'v10';
         const ADMIN_PASSWORD = '0933254570';
         const DEFAULT_CHANNEL_ID = 'zad-al-rahil-sharia-2026-main';
         const CHANNEL_STORAGE_KEY = 'zad_al_rahil_channel_id';
@@ -347,6 +353,23 @@
         };
 
         const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zad_al_rahil_sync_v2') : null;
+
+        // تحديث فوري: إزالة Service Workers القديمة وإعادة التحميل بمعرّف نسخة جديد
+        window.forceAppUpdate = async () => {
+            try {
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map((r) => r.unregister()));
+                }
+                if ('caches' in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map((k) => caches.delete(k)));
+                }
+            } catch (_) {}
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', `${APP_VERSION}-${Date.now()}`);
+            window.location.replace(url.toString());
+        };
 
         function getFallbackAvatarDataUrl() {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#04142b"/><circle cx="48" cy="36" r="16" fill="#edd17c"/><path d="M20 84c2-18 14-28 28-28s26 10 28 28" fill="#cfa135"/></svg>`;
@@ -455,10 +478,18 @@
             manifestLink.href = URL.createObjectURL(blob);
         }
 
-        function registerServiceWorker() {
-            if (!isAdminPortal || !('serviceWorker' in navigator)) return;
+        // Service Worker v10: ينظف الكاش القديم فوراً ويعمل Network-First مع no-store
+        async function registerServiceWorker() {
+            if (!('serviceWorker' in navigator)) return;
+            if (!isAdminPortal) {
+                try {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map((r) => r.unregister()));
+                } catch (_) {}
+                return;
+            }
             const swCode = `
-                const CACHE_NAME = 'zad-al-rahil-admin-v9';
+                const CACHE_NAME = 'zad-al-rahil-admin-v10';
                 self.addEventListener('install', (e) => { self.skipWaiting(); });
                 self.addEventListener('activate', (e) => {
                     e.waitUntil(
@@ -503,7 +534,7 @@
         setupDynamicManifest();
         registerServiceWorker();
 
-        // Empty initial state (no auto-added courses, questions, or notifications)
+        // حالة ابتدائية فارغة تماماً بدون أي بيانات مضافة تلقائياً
         let state = {
             courses: [],
             questions: [],
@@ -589,7 +620,7 @@
             };
         }
 
-        // Strict deleted-ID protection in mergeStates
+        // دمج صارم يمنع عودة أي عنصر محذوف من السحابة أو التخزين المحلي
         function mergeStates(a, b) {
             const left = normalizeState(a) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], teacherAvatar: '', updatedAt: 0 };
             const right = normalizeState(b) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], teacherAvatar: '', updatedAt: 0 };
@@ -945,7 +976,7 @@
             }
         }
 
-        // 3-tap brand icon trigger for admin lock view
+        // 3 نقرات على الشعار لفتح بوابة المعلم
         window.handleBrandIconClick = () => {
             if (isAdminPortal) {
                 if (isAdminAuthenticated) {
@@ -1109,7 +1140,7 @@
         };
         window.closeAskModal = () => document.getElementById('ask-modal').classList.add('hidden');
 
-        // Duplicate question check per course showing error toast when already answered or pending
+        // فحص تكرار السؤال داخل نفس الدورة وعرض شارة خطأ عند وجوده
         window.submitStudentQuestion = async (e) => {
             e.preventDefault();
             const courseId = document.getElementById('ask-course-select').value;
