@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Cache-busting meta tags to encourage fresh network fetches -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="theme-color" content="#04142b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,10 +36,10 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-    <!-- Top Header -->
+    <!-- Header -->
     <header class="bg-primary-900 border-b-2 border-gold-500 sticky top-0 z-40 shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="انقر 3 مرات لفتح بوابة المعلم">
+            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandIconClick()" title="مؤسسة زاد الرحيل الشرعية">
                 <div class="w-12 h-12 rounded-2xl bg-primary-700 border border-gold-400/60 flex items-center justify-center text-gold-300 shadow-md shrink-0">
                     <i class="fa-solid fa-book-open text-xl"></i>
                 </div>
@@ -134,7 +138,7 @@
             </div>
         </div>
 
-        <!-- Admin Lock Screen -->
+        <!-- Admin Lock View -->
         <div id="admin-lock-view" class="hidden max-w-md mx-auto my-12 bg-white rounded-3xl p-8 border border-slate-200 shadow-lg fade-in">
             <div class="text-center mb-6">
                 <div class="w-14 h-14 rounded-2xl bg-primary-900 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3">
@@ -209,7 +213,7 @@
         </div>
     </div>
 
-    <!-- Add / Edit Course Modal -->
+    <!-- Add/Edit Course Modal -->
     <div id="add-course-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -234,7 +238,7 @@
         </div>
     </div>
 
-    <!-- Edit Answered Question Modal (Custom non-blocking alternative to prompt) -->
+    <!-- Edit Q&A Modal -->
     <div id="edit-qa-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
             <div class="flex items-center justify-between mb-5">
@@ -304,13 +308,10 @@
         </div>
     </div>
 
-    <!-- Footer -->
+    <!-- Clean Footer (Copyright only) -->
     <footer class="bg-primary-900 border-t-2 border-gold-500 py-5 text-center text-sm text-gold-100/80 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="max-w-6xl mx-auto px-4 flex items-center justify-center">
             <p>مؤسسة زاد الرحيل الشرعية &copy; 2026 - جميع الحقوق محفوظة</p>
-            <button type="button" onclick="openAdminLockModal()" class="text-xs text-gold-300/80 hover:text-gold-200 underline underline-offset-4">
-                بوابة المعلم (أو 3 نقرات على الشعار)
-            </button>
         </div>
     </footer>
 
@@ -345,97 +346,7 @@
             measurementId: "G-4KSQPBKRZZ"
         };
 
-        const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zad_al_rahil_sync_v1') : null;
-
-        function buildSeedState() {
-            const now = Date.now();
-            return {
-                courses: [
-                    {
-                        id: 'c' + (now - 300000),
-                        name: 'العقيدة الطحاوية',
-                        desc: 'شرح مسائل العقيدة وأصول أهل السنة والجماعة مع مناقشة الأسئلة.',
-                        icon: 'fa-mosque',
-                        color: 'bg-primary-900 text-gold-400 border border-gold-500/40',
-                        createdAtTs: now - 300000,
-                        updatedAt: now - 300000
-                    },
-                    {
-                        id: 'c' + (now - 200000),
-                        name: 'الفقه الميسر',
-                        desc: 'أحكام الطهارة والصلاة والعبادات بأسلوب واضح ومؤصّل.',
-                        icon: 'fa-scale-balanced',
-                        color: 'bg-primary-700 text-gold-300 border border-gold-400/40',
-                        createdAtTs: now - 200000,
-                        updatedAt: now - 200000
-                    },
-                    {
-                        id: 'c' + (now - 100000),
-                        name: 'السيرة النبوية',
-                        desc: 'دروس وعبر من حياة النبي ﷺ ومواقف الصحابة الكرام.',
-                        icon: 'fa-book-quran',
-                        color: 'bg-primary-900 text-gold-400 border border-gold-500/40',
-                        createdAtTs: now - 100000,
-                        updatedAt: now - 100000
-                    }
-                ],
-                questions: [
-                    {
-                        id: 'q' + (now - 180000),
-                        courseId: 'c' + (now - 300000),
-                        studentName: 'عبد الرحمن',
-                        text: 'ما ضابط الجمع بين الأدلة في مسائل العقيدة عند أهل السنة؟',
-                        answer: 'الضابط هو ردّ المتشابه إلى المحكم، وتقديم النصوص القطعية، والالتزام بفهم السلف الصالح دون تكلف ولا تعطيل.\n\nواتساب: https://whatsapp.com/channel/0029VaQiDvRDDmFX04Swn23I',
-                        status: 'answered',
-                        createdAt: 'منذ ساعتين',
-                        createdAtTs: now - 180000,
-                        answeredAt: 'منذ ساعة',
-                        answeredAtTs: now - 120000,
-                        updatedAt: now - 120000
-                    },
-                    {
-                        id: 'q' + (now - 90000),
-                        courseId: 'c' + (now - 200000),
-                        studentName: 'سارة',
-                        text: 'هل يجوز قضاء الفوائت المتكررة في أوقات النهي؟',
-                        answer: 'الراجح عند جمهور أهل العلم جواز قضاء الفوائت في أي وقت، والأحوط لمن أمكنه أن يقضيها في غير أوقات النهي خروجاً من الخلاف.',
-                        status: 'answered',
-                        createdAt: 'منذ ساعة',
-                        createdAtTs: now - 90000,
-                        answeredAt: 'منذ 30 دقيقة',
-                        answeredAtTs: now - 60000,
-                        updatedAt: now - 60000
-                    },
-                    {
-                        id: 'q' + (now - 15000),
-                        courseId: 'c' + (now - 100000),
-                        studentName: 'يوسف',
-                        text: 'ما أبرز الفوائد التربوية من صلح الحديبية لطلبة العلم؟',
-                        answer: '',
-                        status: 'pending',
-                        createdAt: 'الآن',
-                        createdAtTs: now - 15000,
-                        answeredAt: null,
-                        updatedAt: now - 15000
-                    }
-                ],
-                notifications: [
-                    {
-                        id: 'n' + (now - 120000),
-                        courseId: 'c' + (now - 300000),
-                        text: 'تمت الإجابة على سؤال: ما ضابط الجمع بين الأدلة في مسائل العقيدة عند أهل السنة؟',
-                        time: 'منذ ساعة',
-                        createdAtTs: now - 120000,
-                        read: false
-                    }
-                ],
-                deletedCourseIds: [],
-                deletedQuestionIds: [],
-                deletedNotificationIds: [],
-                teacherAvatar: '',
-                updatedAt: now
-            };
-        }
+        const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zad_al_rahil_sync_v2') : null;
 
         function getFallbackAvatarDataUrl() {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#04142b"/><circle cx="48" cy="36" r="16" fill="#edd17c"/><path d="M20 84c2-18 14-28 28-28s26 10 28 28" fill="#cfa135"/></svg>`;
@@ -547,7 +458,7 @@
         function registerServiceWorker() {
             if (!isAdminPortal || !('serviceWorker' in navigator)) return;
             const swCode = `
-                const CACHE_NAME = 'zad-al-rahil-admin-v6';
+                const CACHE_NAME = 'zad-al-rahil-admin-v9';
                 self.addEventListener('install', (e) => { self.skipWaiting(); });
                 self.addEventListener('activate', (e) => {
                     e.waitUntil(
@@ -558,7 +469,7 @@
                 self.addEventListener('fetch', (e) => {
                     if (e.request.method !== 'GET') return;
                     e.respondWith(
-                        fetch(e.request).then((res) => {
+                        fetch(e.request, { cache: 'no-store' }).then((res) => {
                             const copy = res.clone();
                             caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
                             return res;
@@ -592,6 +503,7 @@
         setupDynamicManifest();
         registerServiceWorker();
 
+        // Empty initial state (no auto-added courses, questions, or notifications)
         let state = {
             courses: [],
             questions: [],
@@ -677,6 +589,7 @@
             };
         }
 
+        // Strict deleted-ID protection in mergeStates
         function mergeStates(a, b) {
             const left = normalizeState(a) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], teacherAvatar: '', updatedAt: 0 };
             const right = normalizeState(b) || { courses: [], questions: [], notifications: [], deletedCourseIds: [], deletedQuestionIds: [], deletedNotificationIds: [], teacherAvatar: '', updatedAt: 0 };
@@ -692,14 +605,17 @@
             const courseMap = new Map();
             [...older.courses, ...newer.courses].forEach(c => {
                 if (!c || !c.id) return;
-                if (deletedCourses.has(c.id) && !(newer.courses.some(nc => nc.id === c.id) && newer.updatedAt > older.updatedAt)) return;
-                courseMap.set(c.id, c);
+                if (deletedCourses.has(c.id)) return;
+                const existing = courseMap.get(c.id);
+                if (!existing || getItemTimestamp(c) >= getItemTimestamp(existing)) {
+                    courseMap.set(c.id, c);
+                }
             });
 
             const questionMap = new Map();
             [...older.questions, ...newer.questions].forEach(q => {
                 if (!q || !q.id) return;
-                if (deletedQuestions.has(q.id) && !(newer.questions.some(nq => nq.id === q.id) && newer.updatedAt > older.updatedAt)) return;
+                if (deletedQuestions.has(q.id)) return;
                 if (deletedCourses.has(q.courseId)) return;
                 const existing = questionMap.get(q.id);
                 if (!existing || getItemTimestamp(q) >= getItemTimestamp(existing)) {
@@ -824,12 +740,7 @@
 
         async function initCloudAndState() {
             const localSaved = normalizeState(readLocalState());
-            if (localSaved && (localSaved.courses.length || localSaved.questions.length || localSaved.deletedCourseIds.length)) {
-                state = localSaved;
-            } else {
-                state = buildSeedState();
-                writeLocalState(state);
-            }
+            if (localSaved) state = localSaved;
 
             currentCourseId = null;
             document.getElementById('courses-grid-view')?.classList.remove('hidden');
@@ -845,7 +756,7 @@
 
             const rawConfig = getFirebaseConfigRaw();
             if (!rawConfig) {
-                setSyncStatus('معاينة محلية', false);
+                setSyncStatus('محفوظ محلياً فقط', false);
                 return;
             }
 
@@ -864,38 +775,37 @@
 
                 const snap = await getDoc(cloudDocRef);
                 if (snap.exists()) {
-                    const cloudData = normalizeState(snap.data());
-                    if (cloudData && (cloudData.courses.length || cloudData.questions.length || cloudData.deletedCourseIds.length)) {
-                        state = mergeStates(state, cloudData);
-                        writeLocalState(state);
-                        renderAllViews();
-                    }
+                    state = mergeStates(state, snap.data());
+                    writeLocalState(state);
+                    renderAllViews();
+                } else {
+                    await setDoc(cloudDocRef, state);
                 }
 
                 unsubscribeSnapshot = onSnapshot(cloudDocRef, (docSnap) => {
                     if (docSnap.exists()) {
-                        const cloudData = normalizeState(docSnap.data());
-                        if (!cloudData) return;
-                        state = mergeStates(state, cloudData);
+                        state = mergeStates(state, docSnap.data());
                         writeLocalState(state);
                         if (currentCourseId && !state.courses.some(c => c.id === currentCourseId)) goHome();
                         renderAllViews();
                         setSyncStatus('متصل بـ Firebase', true);
                     }
+                }, () => {
+                    setSyncStatus('تحقق من قواعد Firestore', false);
                 });
 
                 setSyncStatus('متصل بـ Firebase', true);
             } catch (err) {
-                console.warn('Firebase SDK fallback to REST/local:', err);
+                console.error('Firebase SDK init fallback:', err);
                 cloudEnabled = false;
                 const restData = await pullStateRest();
-                if (restData && (restData.courses.length || restData.questions.length)) {
+                if (restData) {
                     state = mergeStates(state, restData);
                     writeLocalState(state);
                     renderAllViews();
                     setSyncStatus('متصل بـ Firebase (REST)', true);
                 } else {
-                    setSyncStatus('معاينة محلية نشطة', false);
+                    setSyncStatus('تحقق من قواعد Firestore', false);
                 }
             }
         }
@@ -923,8 +833,8 @@
                 setSyncStatus('متصل بـ Firebase (REST)', true);
                 showToast('تمت المزامنة مع جميع الأجهزة', 'success');
             } else {
-                setSyncStatus('معاينة محلية نشطة', false);
-                showToast('تمت المزامنة المحلية (تحقق من قواعد Firestore للسحابة)', 'info');
+                setSyncStatus('تعذر الاتصال السحابي', false);
+                showToast('تأكد من تفعيل Firestore في وضع الاختبار', 'error');
             }
         };
 
@@ -1035,6 +945,7 @@
             }
         }
 
+        // 3-tap brand icon trigger for admin lock view
         window.handleBrandIconClick = () => {
             if (isAdminPortal) {
                 if (isAdminAuthenticated) {
@@ -1059,6 +970,7 @@
             isAdminPortal = true;
             isStudentPreviewMode = false;
             setupDynamicManifest();
+            registerServiceWorker();
             setupPortalLayout();
             const input = document.getElementById('portal-password-input');
             if (input) { input.value = ''; input.focus(); }
@@ -1197,12 +1109,35 @@
         };
         window.closeAskModal = () => document.getElementById('ask-modal').classList.add('hidden');
 
+        // Duplicate question check per course showing error toast when already answered or pending
         window.submitStudentQuestion = async (e) => {
             e.preventDefault();
             const courseId = document.getElementById('ask-course-select').value;
             const studentName = document.getElementById('ask-student-name').value.trim() || 'طالب';
             const text = document.getElementById('ask-question-text').value.trim();
             if (!text || !courseId) return;
+
+            const normalizeQuestion = (str) =>
+                String(str || '')
+                    .trim()
+                    .replace(/\s+/g, ' ')
+                    .replace(/[؟?.,!]+$/g, '')
+                    .toLowerCase();
+
+            const normalizedNew = normalizeQuestion(text);
+            const existingQuestion = state.questions.find(
+                (q) => q.courseId === courseId && normalizeQuestion(q.text) === normalizedNew
+            );
+
+            if (existingQuestion) {
+                if (existingQuestion.status === 'answered') {
+                    showToast('هذا السؤال تمت الإجابة عليه سابقاً في هذه الدورة.', 'error');
+                } else {
+                    showToast('هذا السؤال مرسل سابقاً وهو بانتظار الإجابة.', 'error');
+                }
+                return;
+            }
+
             const now = Date.now();
             state.questions.unshift({
                 id: 'q' + now, courseId, studentName, text, answer: '', status: 'pending', createdAt: 'الآن', createdAtTs: now, updatedAt: now, answeredAt: null
@@ -1508,7 +1443,7 @@
             toast.className = `${color} px-5 py-3 rounded-2xl shadow-xl text-sm font-bold fade-in`;
             toast.textContent = message;
             container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3200);
+            setTimeout(() => toast.remove(), 3500);
         }
 
         function escapeHTML(str) {
